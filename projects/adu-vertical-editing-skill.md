@@ -2,7 +2,7 @@
 name: adu-vertical-editing
 description: 为站长在阿杜导演台制作、重构或修改抖音竖屏口播、文案配音、热点解说与高定工艺拆解视频（1080×1920）。当用户要求开剪新片、替换实拍空镜、重构2.5D动效排版、制作海报级开头、按审美反馈精修当前阿杜工程、或复用「破防信息流/清醒黑白灰」体系时必须触发。仅用于竖屏视频剪辑与动效工程，不用于纯文案翻译或无时间线的静态海报。
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # 站长竖屏剪辑执行手册（Grade-A 门禁版）
@@ -30,7 +30,7 @@ metadata:
 
 ### 阶段 1：定轨与配音（Audio & Rhythm Lock）
 - **必读**：若属热点混剪/信息流，读 [破防信息流模板](references/template-pofang-feed.md)；若属**出口转内销/外网搬运双语风**，读 [外网搬运风模板](references/template-overseas-repost.md)；若属真人口播，读 [剪辑总纲](references/master-principles.md) 与 [通用风格基调](references/style-baseline.md)。
-- **动作**：按选题情绪确认配音（不僵化锁死单一音色，优先本地豆包 Seed-TTS 2.0 0 积分生成）、对齐 `1.1×` 紧凑气口、BGM 保持 `1.0×` 原速连续闪避（绝不炸音盖人声）、生成 `4.2 kHz` 丝绒低通独立音效轨。**铁律：后续只要改动任何视觉分幕、转场或倍速，必须同步重算音效轨对齐，严禁留存错位空响。**
+- **动作**：按选题情绪确认配音（不僵化锁死单一音色，优先本地豆包 Seed-TTS 2.0 0 积分生成）、对齐 `1.1×` 紧凑气口、BGM 保持 `1.0×` 原速连续闪避（绝不炸音盖人声）；**音效升级为真实拟音管线**：优先复用本地 `Freesound_CC0_Foley/` 库或通过已安装的 `~/.codex/skills/sound/scripts/sfx.py` 检索下载 Freesound CC0 真实 Foley（电影低频冲击、真实厚纸滑入、真实马克笔划线、真实橡胶印章、银饰/金工敲击、宝石晶响等），**落轨混音前必测每段音频真实音头（onset）并裁剪前导静音**，按类做频段塑形（低频留 `45–3.8kHz`、纸笔/快门留 `120–6.4kHz`、金属/宝石留 `250–5.8kHz`），避免过去合成闷响的单调感。**铁律：后续只要改动任何视觉分幕、转场或倍速，必须同步重算音效轨对齐，严禁留存错位空响。**
 - **过关门禁**：音轨峰值达标（口播 `-3~-4 dB`、BGM `-6 dB`、音效 `-3 dB`），无多余长空白（`>0.35s`）。
 
 ### 阶段 2：选材与去闪切（Footage Curation）
@@ -44,7 +44,7 @@ metadata:
 - **过关门禁**：渲染 `1.20s` 带字幕预览并通过**「3 秒眯眼重心测试」**（第一眼落点必为正中短标题，无脏矩形背景，无墨镜/字幕遮挡）。
 
 ### 阶段 4：中后段 2.5D 排版与调色（Motion & Color）
-- **必读**：[安全区与动效因果衔接](references/motion-choreography-and-safezone.md)、[潮流高定调色规范](references/color-grading-and-tone.md)；需重构高级版式时按需读 [顶流视觉组件库](references/creator-component-library.md)。
+- **必读**：[安全区与动效因果衔接](references/motion-choreography-and-safezone.md)、[潮流高定调色规范](references/color-grading-and-tone.md)；需强化代码动效重量感与弹性节奏时按需参考 `~/.codex/skills/disney-animation-rule-skill/SKILL.md`（预备动作 / 过冲回弹 / 跟随重叠）；需重构高级版式时按需读 [顶流视觉组件库](references/creator-component-library.md)。
 - **动作**：常规双卡严守抖音安全区 `x: 80–940px`；2.5D 长文聚光遵循「黑场随卡片同步压下 → 锁稳后再划荧光笔」；取消机械固定顶栏；逐镜头校准 B-roll 色温与饱和度。
 - **过关门禁**：无轨道重叠、无半透明重影、无无意义大块死黑空带、核心信息停留 `1.2–2.2s`。
 
