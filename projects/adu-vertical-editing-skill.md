@@ -2,7 +2,7 @@
 name: adu-vertical-editing
 description: 为站长在阿杜导演台制作、重构或修改抖音竖屏口播、文案配音、热点解说与高定工艺拆解视频（1080×1920）。当用户要求开剪新片、替换实拍空镜、重构2.5D动效排版、制作海报级开头、按审美反馈精修当前阿杜工程、或复用「破防信息流/清醒黑白灰」体系时必须触发。仅用于竖屏视频剪辑与动效工程，不用于纯文案翻译或无时间线的静态海报。
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # 站长竖屏剪辑执行手册（Grade-A 门禁版）
@@ -29,7 +29,7 @@ metadata:
 ## 二、5 阶段强制执行流水线（未过当前门禁，严禁进入下一阶段）
 
 ### 阶段 1：定轨、配音导演与丝绒音效（Audio, Voice Direction & Velvet SFX Lock）
-- **必读**：[配音情感导演与零刺耳丝绒音效规范](references/voice-direction.md)；若属热点混剪/信息流，读 [破防信息流模板](references/template-pofang-feed.md)；若属**出口转内销/外网搬运双语风**，读 [外网搬运风模板](references/template-overseas-repost.md)；若属真人口播，读 [剪辑总纲](references/master-principles.md) 与 [通用风格基调](references/style-baseline.md)。
+- **必读**：[配音情感导演与零刺耳丝绒音效规范](references/voice-direction.md)；若属**单品实拍/水贝极简带货风**，读 [水贝极简带货与去AI味规范](references/template-shuibei-human-showcase.md)；若属热点混剪/信息流，读 [破防信息流模板](references/template-pofang-feed.md)；若属**出口转内销/外网搬运双语风**，读 [外网搬运风模板](references/template-overseas-repost.md)；若属真人口播，读 [剪辑总纲](references/master-principles.md) 与 [通用风格基调](references/style-baseline.md)。
 - **动作**：
   1. **语义段落化配音导演**：优先用本地豆包 Seed-TTS 2.0 0 积分生成，**按 1–2 句完整语义意群分块**并逐块写情感/重音 `context`，严禁逐小句孤立合成机械拼接；按叙事节点设置**分级呼吸气口**（钩子后 `0.35–0.42s`、对比图入画 `0.42–0.52s`、互动看图/找不同 **`0.85–1.10s`**）。
   2. **默认不加 BGM**：除非用户明确指定音乐，否则严禁自动加配乐，由用户后期自行搭配。
@@ -71,6 +71,7 @@ metadata:
 | 顶流组件库 | [references/creator-component-library.md](references/creator-component-library.md) | 需调用大字穿人/撕纸/卡片墙等组件时 |
 | 破防模板 | [references/template-pofang-feed.md](references/template-pofang-feed.md) | 热点混剪/配音信息流片型 |
 | 外网搬运风 | [references/template-overseas-repost.md](references/template-overseas-repost.md) | 出口转内销：外网原生英文大片 + 顶部搬运中文翻译双语片型 |
+| 水贝极简带货 | [references/template-shuibei-human-showcase.md](references/template-shuibei-human-showcase.md) | 珠宝/饰品单品实拍带货、去AI味活人立体字排版与微距防抖避坑 |
 | 双层质检官 | [references/aesthetic-critic.md](references/aesthetic-critic.md) | 阶段 5 交付前强制自审 |
 | 知识与工具 | [references/knowledge-map.md](references/knowledge-map.md) / [references/editors.md](references/editors.md) / [references/production.md](references/production.md) | 查业务背景、AE/Fusion 协作或分镜表时 |
 | 切点扫描脚本 | [scripts/check_internal_cuts.py](scripts/check_internal_cuts.py) | 阶段 2 落轨前扫描 B-roll 内部硬切 |
