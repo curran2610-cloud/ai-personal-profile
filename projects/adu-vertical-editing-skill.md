@@ -2,7 +2,7 @@
 name: adu-vertical-editing
 description: 为站长在阿杜导演台制作、重构或修改抖音竖屏口播、文案配音、热点解说与高定工艺拆解视频（1080×1920）。当用户要求开剪新片、替换实拍空镜、重构2.5D动效排版、制作海报级开头、按审美反馈精修当前阿杜工程、或复用「破防信息流/清醒黑白灰」体系时必须触发。仅用于竖屏视频剪辑与动效工程，不用于纯文案翻译或无时间线的静态海报。
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # 站长竖屏剪辑执行手册（Grade-A 门禁版）
@@ -38,7 +38,7 @@ metadata:
 
 ### 阶段 2：选材与去闪切（Footage Curation）
 - **必读**：[高质素材筛选与建库规范](references/footage-curation.md)。
-- **动作**：按逐字稿实体名词抽帧核验本地实拍；落轨前对全部候选 B-roll 跑 `python3 scripts/check_internal_cuts.py`。
+- **动作**：按逐字稿实体名词抽帧核验本地实拍；落轨前对全部候选 B-roll 跑 `python3 scripts/check_internal_cuts.py`；长微距素材（`> 15s`）必跑 `python3 scripts/find_best_macro_windows.py` 筛出最稳最清黄金窗口。
 - **过关门禁**：实体 100% 匹配 + 截取区间 0 内部硬切 + 底部自带字素材全部归入中上部卡片路线。
 
 ### 阶段 3：海报级开头编排（Poster-Grade Opener，`0–2.8s`）
@@ -75,4 +75,5 @@ metadata:
 | 双层质检官 | [references/aesthetic-critic.md](references/aesthetic-critic.md) | 阶段 5 交付前强制自审 |
 | 知识与工具 | [references/knowledge-map.md](references/knowledge-map.md) / [references/editors.md](references/editors.md) / [references/production.md](references/production.md) | 查业务背景、AE/Fusion 协作或分镜表时 |
 | 切点扫描脚本 | [scripts/check_internal_cuts.py](scripts/check_internal_cuts.py) | 阶段 2 落轨前扫描 B-roll 内部硬切 |
+| 微距黄金窗口脚本 | [scripts/find_best_macro_windows.py](scripts/find_best_macro_windows.py) | 阶段 2 对 `> 15s` 长微距实拍自动算对焦锐度 + 稳像得分挑黄金段 |
 | 轮廓贴纸脚本 | [scripts/make_torn_sticker.py](scripts/make_torn_sticker.py) | 阶段 3 精抠主体轮廓并生成撕纸/白边贴纸 |
